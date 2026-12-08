@@ -113,9 +113,10 @@ function JobRow(props: { provider: ProviderId; task: AiTask; settings: ByokSetti
         onChange={(e) => props.onChange(withModel(props.settings, props.provider, props.task, e.target.value === recommended[0] ? '' : e.target.value))}
       >
         <optgroup label={t.recommended}>
-          {recommended.map((m, i) => (
+          {/* Marked by its group, not a suffix: "· Önerilen" did not fit the box (owner, 9 Dec). */}
+          {recommended.map((m) => (
             <option key={m} value={m}>
-              {i === 0 ? `${m} · ${t.recommended}` : m}
+              {m}
             </option>
           ))}
         </optgroup>
@@ -135,7 +136,13 @@ function JobRow(props: { provider: ProviderId; task: AiTask; settings: ByokSetti
         disabled={!takesEffort}
         onChange={(e) => props.onChange(withEffort(props.settings, props.provider, props.task, e.target.value as Effort | ''))}
       >
-        <option value="">{recommendedEffort ? `${effortLabel(t, recommendedEffort)} · ${t.recommended}` : t.effortProviderDefault}</option>
+        {recommendedEffort ? (
+          <optgroup label={t.recommended}>
+            <option value="">{effortLabel(t, recommendedEffort)}</option>
+          </optgroup>
+        ) : (
+          <option value="">{t.effortProviderDefault}</option>
+        )}
         {EFFORTS.filter((e) => e !== recommendedEffort).map((e) => (
           <option key={e} value={e}>
             {effortLabel(t, e)}
