@@ -23,6 +23,11 @@ const tr = {
   pageOf: (p: number, n: number) => `${p} / ${n}`,
   settings: 'Ayarlar',
   aiKeys: 'Yapay zekâ anahtarları',
+  /** Settings: one short line per section; the details are folded (owner, 9 Dec 2026). */
+  aiKeysLead: 'Peryda senin anahtarınla çalışır; istekler doğrudan sağlayıcına gider.',
+  backupLead: 'Kitaplar, ilmekler ve günlük tek bir dosyaya. Anahtarlar girmez; dosya şifresiz, güvendiğin yerde sakla.',
+  privacyLead: 'Hesap, sunucu, ölçüm ya da reklam yok. Kitapların ve notların bu cihazda kalır.',
+  modelsWhy: 'Öneriler nasıl seçildi?',
   aiKeysIntro:
     'Peryda yapay zekâ için senin anahtarını kullanır. İstekler bu cihazdan doğrudan seçtiğin sağlayıcıya gider; arada Peryda sunucusu yoktur. Anahtar yalnız bu cihazda saklanır ve yalnız kendi sağlayıcısına gönderilir. Bu bilgisayarı başkalarıyla paylaşıyorsan "hatırla"yı kapat; sağlayıcında harcama sınırı koyduğun bir anahtar kullanmanı öneririz.',
   geminiKey: 'Google Gemini anahtarı',
@@ -331,6 +336,10 @@ const en: Strings = {
   pageOf: (p, n) => `${p} / ${n}`,
   settings: 'Settings',
   aiKeys: 'AI keys',
+  aiKeysLead: 'Peryda runs on your own key; requests go straight to your provider.',
+  backupLead: 'Books, threads and journal in one file. Keys are left out; the file is not encrypted, so keep it somewhere you trust.',
+  privacyLead: 'No account, server, tracking or ads. Your books and notes stay on this device.',
+  modelsWhy: 'How were these chosen?',
   aiKeysIntro:
     'Peryda uses your own key for AI. Requests go straight from this device to the provider you choose; there is no Peryda server in between. The key is kept only on this device and is sent only to its own provider. If others use this computer, turn "remember" off; we recommend a key with a spending limit set at your provider.',
   geminiKey: 'Google Gemini key',
@@ -636,6 +645,10 @@ const de: Strings = {
   onePage: '1 Seite',
   settings: 'Einstellungen',
   aiKeys: 'KI-Schlüssel',
+  aiKeysLead: 'Peryda nutzt deinen eigenen Schlüssel; Anfragen gehen direkt an deinen Anbieter.',
+  backupLead: 'Bücher, Fäden und Journal in einer Datei. Schlüssel sind nicht dabei; die Datei ist unverschlüsselt, bewahre sie sicher auf.',
+  privacyLead: 'Kein Konto, kein Server, keine Messung, keine Werbung. Deine Bücher und Notizen bleiben auf diesem Gerät.',
+  modelsWhy: 'Wie wurden sie ausgewählt?',
   aiKeysIntro:
     'Peryda nutzt für KI deinen eigenen Schlüssel. Anfragen gehen direkt von diesem Gerät an den Anbieter deiner Wahl; dazwischen gibt es keinen Peryda-Server. Der Schlüssel bleibt nur auf diesem Gerät und geht nur an seinen eigenen Anbieter. Wenn andere diesen Computer nutzen, schalte „Merken“ aus; wir empfehlen einen Schlüssel mit Ausgabenlimit bei deinem Anbieter.',
   geminiKey: 'Google-Gemini-Schlüssel',
@@ -937,6 +950,10 @@ const es: Strings = {
   onePage: '1 página',
   settings: 'Ajustes',
   aiKeys: 'Claves de IA',
+  aiKeysLead: 'Peryda funciona con tu propia clave; las peticiones van directamente a tu proveedor.',
+  backupLead: 'Libros, hilos y diario en un solo archivo. Las claves no se incluyen; el archivo no está cifrado, guárdalo en un lugar de confianza.',
+  privacyLead: 'Sin cuenta, servidor, mediciones ni anuncios. Tus libros y notas se quedan en este dispositivo.',
+  modelsWhy: '¿Cómo se eligieron?',
   aiKeysIntro:
     'Peryda usa tu propia clave para la IA. Las solicitudes van directamente de este dispositivo al proveedor que elijas; no hay ningún servidor de Peryda en medio. La clave se guarda solo en este dispositivo y solo se envía a su propio proveedor. Si otras personas usan este ordenador, desactiva «recordar»; te recomendamos una clave con límite de gasto en tu proveedor.',
   geminiKey: 'Clave de Google Gemini',

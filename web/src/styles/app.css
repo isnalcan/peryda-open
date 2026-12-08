@@ -2983,6 +2983,12 @@ p.extract-status {
   color: var(--ink);
 }
 
+.job-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .job-note {
   margin: 0 0 4px;
   font-size: 12px;

@@ -155,11 +155,27 @@ function JobRow(props: { provider: ProviderId; task: AiTask; settings: ByokSetti
 /** The provider's jobs, with the note that the recommended combination is chosen by default. */
 function JobTable(props: { provider: ProviderId; settings: ByokSettings; loaded: string[]; onChange: (s: ByokSettings) => void }) {
   const { t } = useI18n()
+  const id = useId()
+  const [whyOpen, setWhyOpen] = useState(false)
   const recommended = usesRecommended(props.settings, props.provider)
   return (
     <div className="job-table">
       <div className="job-head">
-        <strong>{t.jobsTitle}</strong>
+        <strong className="job-title">
+          {t.jobsTitle}
+          {/* How the recommendations were chosen: folded behind (i), like the key help (owner, 9 Dec). */}
+          <button
+            type="button"
+            className="key-help-toggle"
+            aria-expanded={whyOpen}
+            aria-controls={`${id}-why`}
+            aria-label={t.modelsWhy}
+            title={t.modelsWhy}
+            onClick={() => setWhyOpen(!whyOpen)}
+          >
+            <InfoIcon size={14} />
+          </button>
+        </strong>
         {recommended ? (
           <span className="recommended-badge">{t.usingRecommended}</span>
         ) : (
@@ -168,7 +184,11 @@ function JobTable(props: { provider: ProviderId; settings: ByokSettings; loaded:
           </button>
         )}
       </div>
-      <p className="job-note">{props.provider === 'deepseek' ? t.comboNoteUntested : t.comboNote}</p>
+      {whyOpen && (
+        <div className="key-help" id={`${id}-why`}>
+          <p>{props.provider === 'deepseek' ? t.comboNoteUntested : t.modelsNote}</p>
+        </div>
+      )}
       <div className="job-columns" aria-hidden="true">
         <span />
         <span>{t.jobModel}</span>
@@ -339,9 +359,7 @@ export function SettingsDialog(props: Props) {
 
       <section>
         <h3>{t.aiKeys}</h3>
-        <p className="dialog-intro">{t.aiKeysIntro}</p>
-        <p className="dialog-note">{t.modelsNote}</p>
-        <p className="dialog-note">{t.keysStoredLocal}</p>
+        <p className="dialog-intro">{t.aiKeysLead}</p>
         <KeySafety />
         {PROVIDERS.map((p) => (
           <ProviderField key={p} provider={p} settings={draft} onChange={setDraft} onRemove={remove} />
@@ -437,7 +455,7 @@ function BackupSection() {
   return (
     <section className="dialog-backup">
       <h3>{t.backup}</h3>
-      <p className="dialog-intro">{t.backupIntro}</p>
+      <p className="dialog-intro">{t.backupLead}</p>
       <div className="backup-actions">
         <button type="button" className="ghost-button" disabled={busy} onClick={() => void doExport()}>{t.exportData}</button>
         <button type="button" className="ghost-button" disabled={busy} onClick={() => inputRef.current?.click()}>{t.importData}</button>
@@ -465,7 +483,7 @@ function PrivacySection({ lang }: { lang: Lang }) {
   return (
     <section className="dialog-privacy">
       <h3>{t.privacy}</h3>
-      <p className="dialog-intro">{t.privacyIntro}</p>
+      <p className="dialog-intro">{t.privacyLead}</p>
       <details className="privacy-text">
         <summary>{t.privacyRead}</summary>
         <p className="privacy-updated">{text.updated}</p>
