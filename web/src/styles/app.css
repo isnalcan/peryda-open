@@ -898,6 +898,96 @@ button:disabled {
   font-weight: 650;
 }
 
+/*
+ * Pery's lists (owner, 15 Dec 2026: "too many bullets, I cannot tell a heading from its text").
+ * Markers are small and soft so the words lead; parts indented under an item get a short dash; an item
+ * that is only a bold title, with parts under it, is a group title without a marker.
+ */
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) ul {
+  list-style: none;
+  padding-left: 1.05em;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) ul > li {
+  position: relative;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) ul > li::before {
+  content: '';
+  position: absolute;
+  left: -0.85em;
+  top: 0.68em;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.42;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) ol > li::marker {
+  color: color-mix(in srgb, currentColor 55%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) li + li {
+  margin-top: 0.3em;
+}
+
+/* Parts under an item: a short dash, a little smaller gap. */
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) .md-sublist {
+  margin: 0.25em 0 0.15em;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) ul.md-sublist > li::before {
+  top: 0.78em;
+  width: 0.5em;
+  height: 1.5px;
+  border-radius: 1px;
+}
+
+/* A bold title with its parts: no marker, room above, the parts set in under it. */
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) li.md-group {
+  margin-top: 0.85em;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) li.md-group:first-child {
+  margin-top: 0.2em;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) ul > li.md-group::before {
+  display: none;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) ul.md-sections {
+  padding-left: 0;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) .md-group-title {
+  display: block;
+  font-weight: 650;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary, .translated-page-text) .md-group > .md-sublist {
+  padding-left: 0.95em;
+  margin-top: 0.2em;
+}
+
+/* Headings: room above (none at the very top); "#" and "##" a step larger. */
+:is(.yarn-answer-text, .journal-text, .journal-summary) .md-heading {
+  margin-top: 1em;
+  margin-bottom: 0.45em;
+  font-size: 1.05em;
+  letter-spacing: -0.005em;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary) .md-heading:first-child {
+  margin-top: 0;
+}
+
+:is(.yarn-answer-text, .journal-text, .journal-summary) .md-heading-major {
+  font-size: 1.12em;
+}
+
 /* A `---` line in an answer, a translation or the journal. */
 .md-rule {
   height: 0;

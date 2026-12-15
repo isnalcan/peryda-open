@@ -64,10 +64,10 @@ describe('mergeLineRects', () => {
 describe('Markdown', () => {
   it('splits paragraphs, lists and headings', () => {
     expect(parseBlocks('# Başlık\nbir\niki\n\n- a\n- b\n1. c')).toEqual([
-      { type: 'h', text: 'Başlık' },
+      { type: 'h', text: 'Başlık', level: 1 },
       { type: 'p', text: 'bir iki' },
-      { type: 'ul', items: ['a', 'b'] },
-      { type: 'ol', items: ['c'] },
+      { type: 'ul', items: ['a', 'b'], levels: [0, 0] },
+      { type: 'ol', items: ['c'], levels: [0] },
     ])
   })
 })
