@@ -149,6 +149,8 @@ function PdfPageViewImpl(props: Props) {
   const [textless, setTextless] = useState(false)
   const [rendered, setRendered] = useState(false)
   const [drag, setDrag] = useState<{ a: [number, number]; b: [number, number] } | null>(null)
+  /** The thread whose knot is under the pointer: its passage glows. */
+  const [glow, setGlow] = useState<string | null>(null)
   const clickStartRef = useRef<{ x: number; y: number } | null>(null)
   const handledPointerClickRef = useRef(false)
   const justReopenedRef = useRef(false)
@@ -456,17 +458,18 @@ function PdfPageViewImpl(props: Props) {
       onClick={onPageClick}
     >
       <canvas ref={canvasRef} className={`pdf-canvas${rendered ? ' is-ready' : ''}`} />
+      {/* The passage of the knot under the pointer (or keyboard focus) glows, to show where it is. */}
       <div className="highlight-layer" aria-hidden="true">
         {props.highlights.map((h) =>
           h.area ? (
-            <div key={h.key} className="highlight-area" data-yarn={h.color} style={pct(h.rects[0]!)} onClick={() => props.onHighlightClick(h.cardId)} />
+            <div key={h.key} className={`highlight-area${h.cardId && h.cardId === glow ? ' is-glowing' : ''}`} data-yarn={h.color} style={pct(h.rects[0]!)} onClick={() => props.onHighlightClick(h.cardId)} />
           ) : h.highlighter ? (
             tidyHighlighterRects(h.rects).map((r, i) => (
               <div key={`${h.key}-${i}`} className="highlight-line is-highlighter" data-hl={h.highlightColor ?? 'yellow'} style={pct(r)} />
             ))
           ) : (
             h.rects.map((r, i) => (
-              <div key={`${h.key}-${i}`} className="highlight-line" data-yarn={h.color} style={pct(r)} onClick={() => props.onHighlightClick(h.cardId)} />
+              <div key={`${h.key}-${i}`} className={`highlight-line${h.cardId && h.cardId === glow ? ' is-glowing' : ''}`} data-yarn={h.color} style={pct(r)} onClick={() => props.onHighlightClick(h.cardId)} />
             ))
           ),
         )}
@@ -484,6 +487,10 @@ function PdfPageViewImpl(props: Props) {
           title={k.title ?? k.label}
           aria-label={k.title ?? k.label}
           style={{ top: `${(k.y ?? k.rect.y + k.rect.height / 2) * 100}%` }}
+          onPointerEnter={() => setGlow(k.cardId)}
+          onPointerLeave={() => setGlow((g) => (g === k.cardId ? null : g))}
+          onFocus={() => setGlow(k.cardId)}
+          onBlur={() => setGlow((g) => (g === k.cardId ? null : g))}
           onClick={() => props.onHighlightClick(k.cardId)}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">

@@ -449,6 +449,29 @@ button:disabled {
 
 .highlight-line {
   background: var(--hl);
+  transition: background-color 260ms ease-out, box-shadow 260ms ease-out;
+}
+
+/* A passage whose knot is under the pointer glows softly in its thread's colour (owner, 18 Dec). */
+.highlight-line.is-glowing {
+  background: color-mix(in srgb, var(--stroke) 34%, var(--hl));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--stroke) 22%, transparent), 0 0 10px 2px color-mix(in srgb, var(--stroke) 28%, transparent);
+}
+
+.highlight-area {
+  transition: background-color 260ms ease-out, box-shadow 260ms ease-out;
+}
+
+.highlight-area.is-glowing {
+  background: color-mix(in srgb, var(--stroke) 18%, transparent);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--stroke) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-line,
+  .highlight-area {
+    transition: none;
+  }
 }
 
 /* The reader's own highlight ("Vurgula"): pure sunlit background wash under unfaded black ink.
