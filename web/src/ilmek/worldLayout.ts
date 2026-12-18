@@ -103,7 +103,7 @@ function samePlacements(a: Map<string, CardPlacement>, b: Map<string, CardPlacem
  * placed first; each round places one more generation, so it repeats until nothing moves (deep chains
  * included). Page translations sit level with their page, right of the threads beside it.
  */
-export function placeCards(input: WorldInput): Map<string, CardPlacement> {
+export function placeCards(input: WorldInput, sides?: Map<string, 'left' | 'right'>): Map<string, CardPlacement> {
   const { cards, pages } = input
   const byId = byIdOf(cards)
   const anchorY = (card: YarnCard, placed: Map<string, CardPlacement>): number => {
@@ -163,10 +163,10 @@ export function placeCards(input: WorldInput): Map<string, CardPlacement> {
         groups.set(page, [...(groups.get(page) ?? []), item])
       }
       const merged = new Map<string, CardPlacement>()
-      for (const group of groups.values()) for (const [id, p] of layoutCards(group, lane, { pageWidth: pw })) merged.set(id, p)
+      for (const group of groups.values()) for (const [id, p] of layoutCards(group, lane, { pageWidth: pw, sides })) merged.set(id, p)
       placed = merged
     } else {
-      placed = layoutCards(items, lane, { pageWidth: pw })
+      placed = layoutCards(items, lane, { pageWidth: pw, sides })
     }
     if (samePlacements(placed, previous)) break
   }

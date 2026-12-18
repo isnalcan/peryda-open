@@ -106,6 +106,12 @@ describe('Right and left margin lanes', () => {
     expect(MAX_BALANCED_ROOTS).toBeLessThan(5000)
   })
 
+  it('tells the side of every first-generation thread, folded ones too (their knot sits on that side)', () => {
+    const sides = new Map<string, 'left' | 'right'>()
+    layoutCards([card('a', 250, NEW), card('b', 280, NEW + 1, { collapsed: true })], LANE, { pageWidth: PAGE, sides })
+    expect(Object.fromEntries(sides)).toEqual({ a: 'right', b: 'left' })
+  })
+
   it('keeps every card on its side when an earlier thread is folded or its answer grows', () => {
     const cards = [card('a', 250, NEW), card('b', 280, NEW + 1), card('c', 310, NEW + 2), card('d', 340, NEW + 3)]
     const before = sides(cards)

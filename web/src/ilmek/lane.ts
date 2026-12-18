@@ -56,6 +56,9 @@ export interface CardPlacement {
 export interface LayoutOptions {
   /** World width of the PDF pages (`pageWorldWidth * pageScale`); enables symmetric left-margin overflow when set. */
   pageWidth?: number
+  /** Filled with the side (left or right of the pages) each first-generation thread belongs to, folded
+   * ones included: a folded thread's knot sits on that side of its page. */
+  sides?: Map<string, 'left' | 'right'>
 }
 
 const PROBE_CARD_HEIGHT = 260
@@ -176,6 +179,8 @@ export function layoutCards(
       rightProbes.push(probe)
     }
   }
+
+  if (options?.sides) for (const [id, side] of rootSide) options.sides.set(id, side)
 
   const maxDepth = visible.reduce((m, c) => Math.max(m, depthOf(c)), 0)
   for (let depth = 0; depth <= maxDepth; depth += 1) {

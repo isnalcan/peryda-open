@@ -4,7 +4,7 @@ import { closePdf, cropPageRegion, openPdf, pageSizes, textInRect, type PDFDocum
 import { useI18n } from '../i18n/I18n'
 import type { Lang } from '../i18n/strings'
 import type { ByokSettings } from '../ai/provider'
-import { kindLabel } from '../ai/compose'
+import { kindLabel, kindTitle } from '../ai/compose'
 import { GEOMETRY, clampPageScale, pageLayout, pageWidthAt, pageWidthOf } from '../ilmek/geometry'
 import { useCards } from '../ilmek/useCards'
 import { YarnCardView } from '../ilmek/YarnCardView'
@@ -289,7 +289,11 @@ function ReaderSurface({ book, opened, settings, lang, onOpened, onBack, onOpenS
     () => ({ cards: surfaceCards, pages, heights, pagedReading, currentPage, hideThreads, revealed }),
     [surfaceCards, pages, heights, pagedReading, currentPage, hideThreads, revealed],
   )
-  const placements = useMemo(() => placeCards(layoutInput), [layoutInput])
+  // The side each thread opens on (left or right of the pages), folded ones too, for their knots.
+  const [placements, threadSides] = useMemo(() => {
+    const sides = new Map<string, 'left' | 'right'>()
+    return [placeCards(layoutInput, sides), sides] as const
+  }, [layoutInput])
   const shownInput = layoutInput
   // Which cards are on screen now (worked out once per change, not per card per frame).
   const shownIds = useMemo(() => new Set(cards.filter((c) => isShown(c, shownInput)).map((c) => c.id)), [cards, shownInput])
@@ -426,19 +430,33 @@ function ReaderSurface({ book, opened, settings, lang, onOpened, onBack, onOpenS
     return highlights
   }, [cards, hideThreads, revealed, pending, bridgeHeld, actions.highlightMarks])
 
-  // A folded thread keeps a small knot by its passage, so it can always be found again (open threads
-  // have their card instead, so the page stays uncluttered).
+  // A folded thread keeps a small knot in the page's margin, level with the end of its passage, on the
+  // side the thread opens on: never on the text (owner, 18 Dec: knots placed after the passage covered
+  // the words that followed it). Knots on one side of a page never overlap.
   const knotsByPage = useMemo(() => {
     const knots = new Map<number, PageKnot[]>()
     for (const card of cards) {
       if (!card.collapsed || card.translatedPage !== undefined) continue
       const first = card.anchors.find((a) => a.sourceType !== 'card')
       if (!first) continue
+      const last = first.lineRects[first.lineRects.length - 1] ?? first.boundingRect
       const label = card.kind === 'question' || card.kind === 'bridge' || card.kind === 'translate' ? '⁂' : kindLabel(lang, card.kind)
-      knots.set(first.pageNumber, [...(knots.get(first.pageNumber) ?? []), { cardId: card.id, color: card.color, label, rect: first.boundingRect }])
+      const side = threadSides.get(card.id) ?? 'right'
+      knots.set(first.pageNumber, [
+        ...(knots.get(first.pageNumber) ?? []),
+        { cardId: card.id, color: card.color, label, title: `${kindTitle(lang, card)}: ${first.selectedText}`, side, y: last.y + last.height / 2, rect: first.boundingRect },
+      ])
+    }
+    for (const [page, list] of knots) {
+      const box = pages[page - 1]
+      const gap = box ? 24 / box.height : 0.03
+      for (const side of ['left', 'right'] as const) {
+        const column = list.filter((k) => k.side === side).sort((a, b) => (a.y ?? 0) - (b.y ?? 0))
+        for (let i = 1; i < column.length; i++) column[i]!.y = Math.max(column[i]!.y ?? 0, (column[i - 1]!.y ?? 0) + gap)
+      }
     }
     return knots
-  }, [cards, lang])
+  }, [cards, lang, threadSides, pages])
 
   // In page-by-page reading the view keeps to the current page and its threads.
   const bandFor = useCallback(

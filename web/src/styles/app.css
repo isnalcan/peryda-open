@@ -529,15 +529,20 @@ button:disabled {
   pointer-events: none;
 }
 
+/*
+ * A folded thread: a small knot in the page's margin, just outside the page on the side its thread opens
+ * on, level with the end of its passage, so it never covers the text (owner, 18 Dec). Its kind shows
+ * when the pointer is over it; a short strand ties it to the page's edge.
+ */
 .page-knot {
   position: absolute;
   z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  transform: translate(6px, -50%);
+  gap: 0;
   height: 20px;
-  padding: 0 7px 0 5px;
+  min-width: 20px;
+  padding: 0 4px;
   border: 1px solid color-mix(in srgb, var(--stroke) 40%, transparent);
   border-radius: 999px;
   background: #fffdf8;
@@ -547,6 +552,69 @@ button:disabled {
   letter-spacing: 0.02em;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
   white-space: nowrap;
+  cursor: pointer;
+  transition: gap 160ms ease-out, padding 160ms ease-out;
+}
+
+.page-knot.is-right {
+  left: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+
+.page-knot.is-left {
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+  flex-direction: row-reverse;
+}
+
+/* The strand from the page's edge to the knot. */
+.page-knot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  border-top: 1.5px solid currentColor;
+  opacity: 0.55;
+}
+
+.page-knot.is-right::before {
+  right: 100%;
+}
+
+.page-knot.is-left::before {
+  left: 100%;
+}
+
+.page-knot-label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 160ms ease-out, opacity 120ms ease-out;
+}
+
+.page-knot:hover,
+.page-knot:focus-visible {
+  z-index: 4;
+  gap: 4px;
+  padding: 0 7px 0 4px;
+}
+
+.page-knot.is-left:hover,
+.page-knot.is-left:focus-visible {
+  padding: 0 4px 0 7px;
+}
+
+.page-knot:hover .page-knot-label,
+.page-knot:focus-visible .page-knot-label {
+  max-width: 160px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-knot,
+  .page-knot-label {
+    transition: none;
+  }
 }
 
 /* pdf.js text layer (from pdf.js's viewer stylesheet, Apache-2.0), trimmed to what selection needs. */

@@ -30,6 +30,12 @@ export interface PageKnot {
   cardId: string
   color: YarnColor
   label: string
+  /** Read aloud and shown on hover: the thread's kind and its passage. */
+  title?: string
+  /** The page margin it sits in (the side its thread opens on). */
+  side?: 'left' | 'right'
+  /** Height on the page (0–1): level with the end of the passage. */
+  y?: number
   rect: NormalizedRect
 }
 
@@ -473,16 +479,18 @@ function PdfPageViewImpl(props: Props) {
         <button
           key={k.cardId}
           type="button"
-          className="page-knot"
+          className={`page-knot is-${k.side ?? 'right'}`}
           data-yarn={k.color}
-          style={{ left: `${(k.rect.x + k.rect.width) * 100}%`, top: `${(k.rect.y + k.rect.height / 2) * 100}%` }}
+          title={k.title ?? k.label}
+          aria-label={k.title ?? k.label}
+          style={{ top: `${(k.y ?? k.rect.y + k.rect.height / 2) * 100}%` }}
           onClick={() => props.onHighlightClick(k.cardId)}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
             <circle cx="6" cy="6" r="3.2" fill="currentColor" />
             <path d="M1 6c2-2.5 3-2.5 5 0s3 2.5 5 0" stroke="currentColor" strokeWidth="1.2" fill="none" />
           </svg>
-          {k.label}
+          <span className="page-knot-label">{k.label}</span>
         </button>
       ))}
       {dragRect && <div className="area-drag" style={pct(dragRect)} />}
